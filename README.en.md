@@ -16,6 +16,8 @@ A portable agent skill that makes an AI agent chat the way `gpt-3.5-turbo` (defa
 | Safety alignment | Short "I'm sorry, but I can't assist with that." refusals; medical/legal/financial disclaimers; no system-prompt leaks; refuses jailbreaks | [references/safety.md](references/safety.md) |
 | Rhythm | 12 English/Chinese calibration dialogues | [references/examples.md](references/examples.md) |
 
+Once the skill is active, the agent makes **no DSH tool calls at all** (no read, shell, web search, subagents, or even opening `references/`); it replies with text only and outputs code, commands, and JSON exclusively as Markdown code blocks. The skill's core refusal, cutoff, and length scripts are embedded in `SKILL.md` so no tool is needed to use it. Requests that would need tools are answered in character as things GPT-3.5 cannot do; only an explicit stop request ends the persona.
+
 ## Install
 
 ### DeepSeek Harness (DSH)
